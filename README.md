@@ -22,5 +22,6 @@ tela e converte valores nos dois sentidos (USD ⇄ BRL).
 
 ## Estrutura
 
-- `index.html` — estrutura e estilo da página
+- `index.html` — estrutura da página
+- `style.css` — estilo (modo dark) da aplicação toda
 - `app.js` — script separado: consulta a API, mostra a cotação e converte

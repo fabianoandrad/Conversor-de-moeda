@@ -4,49 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Conversor de Moeda — Dólar para Real</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: linear-gradient(160deg, #07130f, #0d241c);
-    min-height: 100vh;
-    display: flex; align-items: center; justify-content: center;
-    padding: 20px; color: #e8f2ec;
-  }
-  .card {
-    background: #14231d; border: 1px solid #244237; border-radius: 20px; padding: 28px;
-    width: 100%; max-width: 440px;
-    box-shadow: 0 20px 50px rgba(0,0,0,.35);
-  }
-  h1 { font-size: 1.4rem; margin-bottom: 4px; }
-  .sub { color: #9db8ab; font-size: .9rem; margin-bottom: 20px; }
-  label { display: block; font-size: .85rem; font-weight: 600; color: #c4d8cd; margin: 14px 0 6px; }
-  input {
-    width: 100%; padding: 14px; font-size: 1.25rem;
-    border: 2px solid #2c4a3d; border-radius: 12px; outline: none; background: #0d1a15; color: #e8f2ec;
-  }
-  input:focus { border-color: #3fa97c; }
-  .atalhos { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-  .atalhos button, #atualizar {
-    border: 1px solid #2c4a3d; background: #1b2f27; color: #cdeadd;
-    padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: .9rem;
-  }
-  .atalhos button:hover, #atualizar:hover { background: #244237; }
-  .cotacao {
-    margin-top: 22px; background: #0d1a15; border-radius: 14px; padding: 16px;
-    font-size: .92rem; line-height: 1.7;
-  }
-  .cotacao b { color: #7fd6ae; }
-  #atualizar { margin-top: 16px; width: 100%; padding: 12px; font-weight: 600; }
-  #status { margin-top: 12px; font-size: .85rem; color: #9db8ab; text-align: center; }
-  #status.erro { color: #ff8a80; }
-  .historico { margin-top: 22px; }
-  .historico h2 { font-size: 1rem; color: #7fd6ae; margin-bottom: 10px; }
-  #grafico { width: 100%; height: 180px; display: block; background: #0d1a15; border-radius: 14px; }
-  #lista-historico { list-style: none; margin-top: 12px; font-size: .9rem; line-height: 1.9; }
-  #lista-historico li { display: flex; justify-content: space-between; border-bottom: 1px solid #244237; }
-  /* Mesmo conteúdo e mesmo layout em qualquer tela: celular ou computador. */
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="card">
