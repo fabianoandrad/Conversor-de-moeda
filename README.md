@@ -17,6 +17,7 @@ tela e converte valores nos dois sentidos (USD ⇄ BRL).
 - Cotação de compra e venda, máxima e mínima do dia, variação e horário
 - Conversão ao digitar, nos dois sentidos
 - Atalhos de valores (US$ 50 a US$ 1.000)
+- Gráfico e lista dos últimos 7 dias (mesmo conteúdo no celular e no computador)
 - Botão "Atualizar cotação"
 
 ## Estrutura

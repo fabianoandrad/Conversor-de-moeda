@@ -40,6 +40,12 @@
   #atualizar { margin-top: 16px; width: 100%; padding: 12px; font-weight: 600; }
   #status { margin-top: 12px; font-size: .85rem; color: #778; text-align: center; }
   #status.erro { color: #b3261e; }
+  .historico { margin-top: 22px; }
+  .historico h2 { font-size: 1rem; color: #0b3d2e; margin-bottom: 10px; }
+  #grafico { width: 100%; height: 180px; display: block; background: #f4f8f5; border-radius: 14px; }
+  #lista-historico { list-style: none; margin-top: 12px; font-size: .9rem; line-height: 1.9; }
+  #lista-historico li { display: flex; justify-content: space-between; border-bottom: 1px solid #e6efe9; }
+  /* Mesmo conteúdo e mesmo layout em qualquer tela: celular ou computador. */
 </style>
 </head>
 <body>
@@ -61,6 +67,12 @@
     <input id="brl" type="number" min="0" step="0.01" inputmode="decimal">
 
     <section class="cotacao" id="cotacao">Consultando a API de cotação…</section>
+
+    <section class="historico">
+      <h2>Últimos 7 dias</h2>
+      <canvas id="grafico" width="760" height="360"></canvas>
+      <ul id="lista-historico"></ul>
+    </section>
 
     <button id="atualizar">Atualizar cotação</button>
     <p id="status"></p>

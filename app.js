@@ -1,5 +1,6 @@
 // API externa pública de cotação (AwesomeAPI) — sem chave.
 const API_URL = 'https://economia.awesomeapi.com.br/json/last/USD-BRL';
+const API_HISTORICO_URL = 'https://economia.awesomeapi.com.br/json/daily/USD-BRL/7';
 
 const usdInput = document.getElementById('usd');
 const brlInput = document.getElementById('brl');
@@ -60,6 +61,54 @@ document.querySelectorAll('.atalhos button').forEach(botao => {
     converter('usd');
   });
 });
-document.getElementById('atualizar').addEventListener('click', buscarCotacao);
+function desenharGrafico(pontos) {
+  const canvas = document.getElementById('grafico');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height, pad = 36;
+  ctx.clearRect(0, 0, W, H);
+  const valores = pontos.map(p => p.valor);
+  const min = Math.min(...valores), max = Math.max(...valores);
+  const faixa = (max - min) || 0.01;
+  const x = i => pad + (i * (W - pad * 2)) / (pontos.length - 1 || 1);
+  const y = v => H - pad - ((v - min) / faixa) * (H - pad * 2);
+
+  ctx.strokeStyle = '#14664c'; ctx.lineWidth = 4; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  pontos.forEach((p, i) => i === 0 ? ctx.moveTo(x(i), y(p.valor)) : ctx.lineTo(x(i), y(p.valor)));
+  ctx.stroke();
+
+  ctx.fillStyle = '#0b3d2e'; ctx.font = '22px system-ui, sans-serif'; ctx.textAlign = 'center';
+  pontos.forEach((p, i) => {
+    ctx.beginPath(); ctx.arc(x(i), y(p.valor), 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillText(p.rotulo, x(i), H - 8);
+  });
+}
+
+async function buscarHistorico() {
+  const lista = document.getElementById('lista-historico');
+  try {
+    const resposta = await fetch(API_HISTORICO_URL);
+    if (!resposta.ok) throw new Error('HTTP ' + resposta.status);
+    const dados = await resposta.json();
+    // A API devolve do mais recente para o mais antigo; invertemos para o gráfico.
+    const pontos = dados.slice().reverse().map(d => {
+      const data = new Date(Number(d.timestamp) * 1000);
+      return {
+        valor: parseFloat(d.bid),
+        rotulo: data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }),
+        dataCompleta: data.toLocaleDateString('pt-BR')
+      };
+    });
+    desenharGrafico(pontos);
+    lista.innerHTML = pontos.slice().reverse()
+      .map(p => '<li><span>' + p.dataCompleta + '</span><b>' + fmtBRL(p.valor) + '</b></li>')
+      .join('');
+  } catch (erro) {
+    lista.innerHTML = '<li>Histórico indisponível no momento.</li>';
+  }
+}
+
+document.getElementById('atualizar').addEventListener('click', () => { buscarCotacao(); buscarHistorico(); });
 
 buscarCotacao();
+buscarHistorico();
