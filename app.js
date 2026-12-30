@@ -72,12 +72,12 @@ function desenharGrafico(pontos) {
   const x = i => pad + (i * (W - pad * 2)) / (pontos.length - 1 || 1);
   const y = v => H - pad - ((v - min) / faixa) * (H - pad * 2);
 
-  ctx.strokeStyle = '#14664c'; ctx.lineWidth = 4; ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#3fa97c'; ctx.lineWidth = 4; ctx.lineJoin = 'round';
   ctx.beginPath();
   pontos.forEach((p, i) => i === 0 ? ctx.moveTo(x(i), y(p.valor)) : ctx.lineTo(x(i), y(p.valor)));
   ctx.stroke();
 
-  ctx.fillStyle = '#0b3d2e'; ctx.font = '22px system-ui, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#7fd6ae'; ctx.font = '22px system-ui, sans-serif'; ctx.textAlign = 'center';
   pontos.forEach((p, i) => {
     ctx.beginPath(); ctx.arc(x(i), y(p.valor), 6, 0, Math.PI * 2); ctx.fill();
     ctx.fillText(p.rotulo, x(i), H - 8);
